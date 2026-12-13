@@ -55,10 +55,11 @@ hijack-dns = *:53,8.8.8.8
 
 | 值 | 行为 |
 |---|---|
-| `ipv4-only` | 仅 IPv4：不查询 AAAA，并拒绝 IPv6 连接 |
+| `v4-only` | 仅 IPv4：不查询 AAAA，并拒绝 IPv6 连接 |
 | `dual` | 并发查询 A 和 AAAA，使用最先返回的结果 |
-| `ipv4-preferred` | 优先 IPv4，没有 A 记录时使用 IPv6 |
-| `ipv6-preferred` | 优先 IPv6，没有 AAAA 记录时使用 IPv4 |
+| `prefer-v4` | 优先 IPv4，没有 A 记录时使用 IPv6 |
+| `prefer-v6` | 优先 IPv6，没有 AAAA 记录时使用 IPv4 |
+| `v6-only` | 仅 IPv6：不查询 A，并拒绝 IPv4 连接 |
 
 ### ipv6-vif
 控制 TUN 是否配置 IPv6 地址：`off`（关闭）、`auto`（按网络环境）、`always`（始终启用）。Build 1007+ 起插件可声明 `off`（任一启用插件声明即生效，见 `plugin.md`）。
@@ -94,9 +95,17 @@ ssid-trigger = "loon-wifi5g":DIRECT,"cellular":PROXY,"default":RULE
 ```
 
 ### interface-mode
-指定流量使用的网络接口：`Auto`（系统自动）、`Cellular`（Wi-Fi 与蜂窝同时可用时用蜂窝）、`Performace`（当前表现最好）、`Balance`（均衡使用）。
+指定流量使用的网络接口：
+
+| 值 | 行为 |
+|---|---|
+| `auto` | 由系统自动选择 |
+| `cellular` | Wi-Fi 和蜂窝网络同时可用时使用蜂窝网络 |
+| `performance` | 使用当前表现最好的网络接口 |
+| `balance` | 均衡使用可用网络接口 |
+
 ```ini
-interface-mode = Performace
+interface-mode = performance
 ```
 
 ## Fake IP

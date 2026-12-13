@@ -12,7 +12,7 @@ Loon 支持四种 DNS 查询方式，配置在 `[General]`：
 dns-server = system,119.29.29.29,223.5.5.5
 # DNS over HTTPS（DoH）
 doh-server = https://example.com/dns-query
-# DNS over QUIC（DoQ），默认端口 853
+# DNS over QUIC（DoQ）；官方 DNS 页写默认端口 853、General 页写 784，建议显式写明端口
 doq-server = quic://example.com:784
 # DNS over HTTP/3（DoH3）
 doh3-server = h3://example.com/dns-query
@@ -36,19 +36,23 @@ LRU 内存缓存：查询前先查缓存，有效直接使用；TTL 过期重新
 
 ```ini
 [Host]
-example.com = 192.168.1.20        # 域名映射到固定 IP
-example.com = example.com.cn      # 域名映射到另一个域名（别名）
-*.testflight.apple.com = server:8.8.4.4   # 为域名指定 DNS 服务器
-*.apple.com = server:system       # system 表示系统 DNS
-ssid:LOON's WIFI = server:system  # 为特定 SSID 指定 DNS
-ssid:LOON WIFI = server:https://example.com/dns-query
-example.com = ip-mode:ipv4-only   # 为域名指定 IP 模式
-198.51.100.10 = 192.0.2.20        # IP 到 IP 映射
-example.com = 192.0.2.10,use-in-proxy=true   # 代理内继续使用映射
+example.com = 192.168.1.20                        # 域名映射到固定 IP
+app.example.com = "192.0.2.20,192.0.2.21,2001:db8::20"   # 多个固定 IP：逗号分隔并整体加双引号
+example.com = example.com.cn                      # 域名映射到另一个域名（别名）
+*.testflight.apple.com = server:"223.5.5.5,https://dns.example.com/dns-query"  # 指定多个 DNS
+*.apple.com = server:system                       # system 表示系统 DNS
+cdn.example.com = edge.example.net, server="quic://dns.example.com"  # 别名 + 指定 DNS（server= 写在别名后）
+ssid:LOON's WIFI = server:system                  # 为特定 SSID 指定 DNS
+ssid:Office WiFi = server:"192.168.1.1,system"    # SSID 指定多个 DNS
+example.com = ip-mode:v4-only                     # 为域名指定 IP 模式
+198.51.100.10 = 192.0.2.20                        # IP 到 IP 映射
+example.com = 192.0.2.10,use-in-proxy=true        # 代理内继续使用映射
 ```
 
 - 域名键支持 `*` 和 `?` 通配符
-- `ip-mode` 可选值与语义见 `general.md`：`ipv4-only`、`dual`、`ipv4-preferred`、`ipv6-preferred`
+- 固定 IP 列表命中时不再查询上游 DNS：TCP 直连按当前 IP 模式选地址族、同地址族候选并发连接；UDP 直连每会话选用一个地址；`use-in-proxy=true` 时代理请求使用列表**第一项**
+- `server:` 列表可混合普通 UDP DNS（IPv4/IPv6）、DoH（`https://`）、DoQ（`quic://`）、DoH3（`h3://`）与 `system`；Loon 并发查询，采用最先给出可用地址的服务器结果；别名目标命中固定 IP 映射时直接使用固定地址
+- `ip-mode` 可选值与语义见 `general.md`：`v4-only`、`dual`、`prefer-v4`、`prefer-v6`、`v6-only`
 
 ## DNS 配置示例
 

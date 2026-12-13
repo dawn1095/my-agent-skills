@@ -78,7 +78,7 @@ ipv6-vif = off
 **坑**：
 
 - `ipv6-vif = auto` 是 Surge 写法，Loon Mac 会把它规范化成 `always`（配置文件被 Loon 改写，`auto` 消失）。
-- `ip-mode = dual` 同样不是 Loon 官方文档里的键；官方文档的开关名是 `ipv6 = true|false`。
+- `ip-mode` 是官方键（3.2.3 (754)+，取值 `v4-only/dual/prefer-v4/prefer-v6/v6-only`）；旧键 `ipv6 = true|false` 已被官方弃用。关 IPv6 用 `ipv6-vif = off` 即可，不必动 `ip-mode`。
 - `ipv6-vif = off` 实测被 Loon 接受且在重启后保留。
 
 **验证**：不带 `-4` 的 `curl` 应 < 1s；`ifconfig` 里 Loon 的 utun 仍正常。

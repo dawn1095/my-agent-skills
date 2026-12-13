@@ -10,20 +10,23 @@ Loon 是 iOS/tvOS/macOS 上的网络工具，支持基于域名、IP、URL、SSI
 
 **官方文档**：https://nsloon.app/docs/intro
 **文档源码**：https://github.com/Loon0x00/Loon0x00.github.io
-本技能内容基于 2026-10 官方文档（Loon 3.5.x / Build 1008+）整理。
+本技能内容基于 2026-12 官方文档（Loon 3.5.4 / Build 1017+）整理。
 
 ## 版本要点（决定语法选择）
 
 - **Rewrite**：Loon 3.5.1 (978) 起支持新版语法；旧语法仅用于维护旧配置，不再扩展。
 - **Script**：Loon 3.5.1 (983) 起支持新版语法；旧语法仅输入兼容，新建配置统一输出新语法。
 - 新配置一律用新语法；改旧配置时可以保留旧语法（两者混用按配置顺序执行）。
+- **节点传输层**：VLESS/VMess/Trojan 支持 gRPC；VLESS 另支持 XHTTP（含独立下行、XMUX、填充）与 VLESS Encryption；Hysteria 2 支持 Gecko 混淆；Tailscale 节点 3.5.4 (1016)+，Snell v4/v5 与 Mieru 3.5.4 (1017)+。
+- **规则**：`DOMAIN-WILDCARD` Build 1008+；进程规则仅 macOS。
+- **插件**：`#!source` 下载地址 SHA-256 校验；`[IP Rewrite]` 与 `include-tun` Build 1007+。
 - 网页工具：[Rewrite 转换器](https://nsloon.app/rewrite-converter)、[Script 转换器](https://nsloon.app/script-converter)、[Rewrite 编辑器](https://nsloon.app/rewrite-builder)、[Script 编辑器](https://nsloon.app/script-builder)。
 
 ## 文档结构对照
 
 | 主题 | 参考文件 | 官方链接 |
 |-----|---------|---------|
-| 节点（单节点/通用参数/订阅/筛选） | `references/nodes.md` | https://nsloon.app/docs/Node/ |
+| 节点（单节点/通用参数/订阅/筛选；传输层 gRPC/XHTTP/Tailscale） | `references/nodes.md` | https://nsloon.app/docs/Node/ |
 | 规则（含 DOMAIN-WILDCARD、进程规则） | `references/rules.md` | https://nsloon.app/docs/Rule/ |
 | 策略与策略组 | `references/policy.md` | https://nsloon.app/docs/Policy/ |
 | 复写（新版语法，3.5.1+） | `references/rewrite.md` | https://nsloon.app/docs/Rewrite/rewrite_v2 |

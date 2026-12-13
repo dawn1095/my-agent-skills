@@ -92,7 +92,7 @@ dns-server = 223.5.5.5, 119.29.29.29, 8.8.8.8, 1.1.1.1
 ```
 
 ```ini
-# ip-mode 文档值是 ipv4-preferred；prefer-v4 也能被接受，但别自创其它写法
+# ip-mode 官方取值：v4-only / dual / prefer-v4 / prefer-v6 / v6-only
 ip-mode = prefer-v4        # 可用
-ip-mode = ipv4-preferred   # 文档写法
+ip-mode = ipv4-preferred  # 旧写法，官方已不用
 ```

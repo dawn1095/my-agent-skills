@@ -31,17 +31,26 @@ DOMAIN,apple.com,DIRECT
 
 ### 拒绝策略
 
-通常用于拦截广告或无效请求：
+通常用于拦截广告或无效请求。Loon 能处理该 HTTP 请求时，返回下表的 HTTP 响应：
 
-| 策略 | 行为 |
-|---|---|
-| `REJECT` | 返回 404 和空响应体 |
-| `REJECT-IMG` | 返回 200 和 1×1 GIF |
-| `REJECT-DICT` | 返回 200 和空 JSON 对象 `{}` |
-| `REJECT-ARRAY` | 返回 200 和空 JSON 数组 `[]` |
-| `REJECT-DROP` | 直接丢弃请求，不返回响应 |
+| 普通策略 | NO-DROP 版本 | HTTP 响应 |
+|---|---|---|
+| `REJECT` | `REJECT-NO-DROP` | 404，空响应体 |
+| `REJECT-IMG` | `REJECT-IMG-NO-DROP` | 200，1×1 GIF |
+| `REJECT-VIDEO` | `REJECT-VIDEO-NO-DROP` | 200，空白 MP4 视频 |
+| `REJECT-DICT` | `REJECT-DICT-NO-DROP` | 200，空 JSON 对象 `{}` |
+| `REJECT-ARRAY` | `REJECT-ARRAY-NO-DROP` | 200，空 JSON 数组 `[]` |
+| `REJECT-DROP` | — | 静默丢弃，不返回响应 |
 
-部分应用在连接失败后会立即重试；遇到请求风暴时谨慎使用 `REJECT-DROP`。
+非 HTTP 场景的行为：
+
+- **TCP**：无法返回 HTTP 响应时用 TCP RST 复位连接；`REJECT-DROP` 静默丢弃
+- **QUIC**：`REJECT` 对可回包的 IPv4 首包返回 ICMP 端口不可达，同一流的后续包直接丢弃
+- **普通 UDP**：静默丢弃报文并关闭该流转发
+
+短时间内反复命中同一条规则时，普通拒绝策略可能被自动按 `REJECT-DROP` 处理；对应的 `-NO-DROP` 版本保留原有拒绝行为，不会自动变成静默丢弃。
+
+与 `domain-reject-mode` / `dns-reject-mode` 的联动：域名规则在 DNS 阶段拒绝时返回方式由 `dns-reject-mode` 决定；需要返回上表 HTTP 响应时把 `domain-reject-mode` 设为 `Request`（见 `general.md`）。部分应用连接失败后会立即重试，遇到请求风暴时谨慎使用 `REJECT-DROP`。
 
 ---
 
