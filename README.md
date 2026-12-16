@@ -21,6 +21,7 @@
 
 | Skill | 用途 |
 | --- | --- |
+| [`codex-config`](codex-config/SKILL.md) | OpenAI Codex 配置、权限审批与沙箱、模型/provider、MCP、features、hooks 信任修复、插件与后台 daemon 管理 |
 | [`github-gitee-repo-manager`](github-gitee-repo-manager/SKILL.md) | 管理本地 Git 项目与 GitHub 主仓库、Gitee 容灾镜像的双平台拓扑：remote、提交、推送、tag、Release 与镜像同步 |
 | [`magpie-uvx-mcp`](magpie-uvx-mcp/SKILL.md) | 维护 magpie 中 fetch / git / time 三个 uvx 型 MCP 服务：诊断标红与超时、预热 uvx 缓存、验证恢复 |
 | [`project-audit`](project-audit/SKILL.md) | 证据驱动的只读项目质量审查，覆盖功能、可靠性、性能、安全、架构、UX、兼容性、可维护性与测试等维度 |
@@ -35,11 +36,12 @@
 └── templates/            # 报告模板等交付模板（可选）
 ```
 
-当前仓库共 12 个 Skill，其中：
+当前仓库共 13 个 Skill，其中：
 
 - `project-audit` 附带 `references/PYTHON.md`、`references/PYSIDE6.md`、`references/CLI.md` 与报告模板，详见 [`project-audit/README.md`](project-audit/README.md)。
 - `clashverge-config`、`egern-config`、`loon-config`、`shadowrocket-config`、`stash-config`、`surge-config` 各含对应客户端的分主题参考文档。
 - `github-gitee-repo-manager` 附带工作流速查参考。
+- `codex-config` 附带配置键、权限模式、hooks/插件与 daemon/RPC 验证参考文档。
 
 ## 使用方式
 
